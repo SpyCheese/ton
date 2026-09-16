@@ -137,6 +137,8 @@ void FullNodeShardImpl::create_overlay() {
 }
 
 void FullNodeShardImpl::check_broadcast(PublicKeyHash src, td::BufferSlice broadcast, td::Promise<td::Unit> promise) {
+  promise.set_error(td::Status::Error("no"));
+  return;
   TRY_RESULT_PROMISE(promise, message,
                      fetch_tl_object<ton_api::tonNode_externalMessageBroadcast>(std::move(broadcast), true));
   process_external_message_broadcast(*message, std::move(promise));

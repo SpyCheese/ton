@@ -59,6 +59,12 @@ struct CollateParams {
   // External messages from this set will be dropped
   // Collator adds new processed messages and returns the new set
   td::PersistentTreap<td::Bits256, td::Unit> processed_external_messages = {};
+
+  bool is_replay = false;
+  BlockIdExt in_top_mc_block_id = {};
+  std::vector<Ref<ExtMessage>> in_external_messages = {};
+  std::vector<Ref<ShardTopBlockDescription>> in_shard_blocks = {};
+  td::Promise<CollationStats> store_stats_to = {};
 };
 
 struct ValidateParams {
@@ -80,6 +86,9 @@ struct ValidateParams {
   CandidateRootsRef candidate_roots = {};
 
   td::CancellationToken cancellation_token = {};
+
+  bool is_replay = false;
+  td::Promise<ValidationStats> store_stats_to = {};
 };
 
 td::actor::ActorOwn<Db> create_db_actor(td::actor::ActorId<ValidatorManager> manager, std::string db_root_,
